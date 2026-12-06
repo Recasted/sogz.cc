@@ -118,7 +118,7 @@ export default function Settings() {
           <Seg<Motion> value={prefs.motion} options={["system", "reduced", "full"]} onChange={(motion) => setPrefs({ motion })} />
         </Row>
         <Row label="Theme">
-          <Seg<Theme> value={prefs.theme} options={["phosphor", "amber", "ice", "mono"]} onChange={(theme) => setPrefs({ theme })} />
+          <Seg<Theme> value={prefs.theme} options={["crimson", "phosphor", "amber", "ice", "mono"]} onChange={(theme) => setPrefs({ theme })} />
         </Row>
       </Panel>
     </div>

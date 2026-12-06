@@ -4,11 +4,11 @@ import { useSyncExternalStore } from "react";
 
 export type Quality = "low" | "medium" | "high";
 export type Motion = "system" | "reduced" | "full";
-export type Theme = "phosphor" | "amber" | "ice" | "mono";
+export type Theme = "crimson" | "phosphor" | "amber" | "ice" | "mono";
 export interface Prefs { quality: Quality; motion: Motion; theme: Theme; sidebarCollapsed: boolean; apiUrl: string }
 
-const KEY = "nameradar.prefs.v1";
-const DEFAULTS: Prefs = { quality: "medium", motion: "system", theme: "phosphor", sidebarCollapsed: false, apiUrl: process.env.NEXT_PUBLIC_API_URL || "" };
+const KEY = "nameradar.prefs.v2"; // v2: crimson became the default theme
+const DEFAULTS: Prefs = { quality: "medium", motion: "system", theme: "crimson", sidebarCollapsed: false, apiUrl: process.env.NEXT_PUBLIC_API_URL || "" };
 
 let current: Prefs = DEFAULTS;
 let loaded = false;

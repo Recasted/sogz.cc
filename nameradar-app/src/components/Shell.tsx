@@ -172,7 +172,7 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
   const input = useRef<HTMLInputElement>(null);
 
   const cmds = useMemo<Cmd[]>(() => {
-    const themes: Theme[] = ["phosphor", "amber", "ice", "mono"];
+    const themes: Theme[] = ["crimson", "phosphor", "amber", "ice", "mono"];
     const list: Cmd[] = [
       ...NAV.map((n) => ({ id: "go-" + n.key, label: `Go to ${n.label}`, hint: `g ${n.key}`, run: () => router.push(n.href) })),
       { id: "scan", label: "Run discovery scan", run: async () => { try { const r = await api.discovery.scan(); toast(api.mode === "demo" ? "Demo: scored locally, availability not checked" : `Queued ${r.queued} names`, "ok"); refresh(); } catch (e) { toast((e as Error).message, "err"); } } },

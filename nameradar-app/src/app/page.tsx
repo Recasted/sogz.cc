@@ -3,24 +3,18 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { AsciiCanvas } from "@/components/ascii/AsciiCanvas";
-import { cubeLogo, radarSphere } from "@/components/ascii/scenes";
+import { cubeLogo, threeEyes, towerShaft } from "@/components/ascii/scenes";
 import { DemoBadge, Logo } from "@/components/ui/bits";
 import { scoreName, CATEGORY_LABEL, rarityTier } from "@/lib/shared/score";
 import { COMMON_WORDS, MINECRAFT_TERMS, RECOGNIZABLE } from "@/lib/shared/words";
 
 const FALLBACK = String.raw`
-        .:-==+**##**+==-:.
-     .-=*#%@@@@@@@@@@%#*=-.
-   :=*%@@%#*+=----=+*#%@@%*=:
-  -*%@%*=:.   ◆ ember   .:=*%@%*-
- :#@%+:      .::::.      :+%@#:
- *@%=     .=*#%%%%#*=.     =%@*
- #@#.    :#@%*=--=*%@#:    .#@#
- *@%=     .=*#%%%%#*=.  ◆ vex
- :#@%+:      .::::.      :+%@#:
-  -*%@%*=:.          .:=*%@%*-
-   :=*%@@%#*+=----=+*#%@@%*=:
-     .-=*#%@@@@@@@@@@%#*=-.`;
+   _.-=*#%%#*=-._             _.-=*#%%#*=-._
+ .=%@%*=:.   .:=*%@%=.     .=%@%*=:.   .:=*%@%=.
+=@%=:  .-*%@@%*-.  :=%@= =@%=:  .-*%@@%*-.  :=%@=
+ '=%@%*=:.'*@@*'.:=*%@%=' '=%@%*=:.'*@@*'.:=*%@%='
+    '-=*#%%%##%%%#*=-'       '-=*#%%%##%%%#*=-'
+       |   |                       |   |`;
 
 const HERO_NAMES = ["ember", "Quill", "vex", "frost", "Orbit", "nova", "Kelp", "jade", "warden", "Lynx", "echo", "Rune", "sable", "tuff", "Axo", "pyre"];
 
@@ -58,11 +52,17 @@ export default function Landing() {
     return () => clearInterval(t);
   }, [push, reduce]);
 
-  const buildRadar = useCallback(() => radarSphere({ names: HERO_NAMES, onDetect: push }), [push]);
+  const buildEyes = useCallback(() => threeEyes({ names: HERO_NAMES, onDetect: push }), [push]);
+  const buildShaft = useCallback(() => towerShaft(), []);
   const buildCube = useCallback(() => cubeLogo(), []);
 
   return (
-    <div className="grid-bg min-h-dvh">
+    <div className="relative min-h-dvh">
+      {/* 3D ASCII tower shaft behind everything */}
+      <div className="pointer-events-none fixed inset-0 -z-0 opacity-[.28] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_85%)]" aria-hidden>
+        <AsciiCanvas build={buildShaft} label="" className="absolute inset-0" scale={1.25} />
+      </div>
+      <div className="relative z-10">
       {/* ── nav ── */}
       <header className="sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur-md">
         <nav className="mx-auto flex h-12 max-w-[1180px] items-center gap-6 px-4 sm:px-6">
@@ -101,10 +101,10 @@ export default function Landing() {
           </dl>
         </motion.div>
 
-        <div className="relative aspect-[4/3] w-full border border-line bg-ink/60">
-          <div className="absolute left-2 top-1.5 z-10 label">radar.sphere // live render</div>
+        <div className="relative aspect-[4/3] w-full border border-line bg-ink/70 backdrop-blur-[2px]">
+          <div className="absolute left-2 top-1.5 z-10 label">the.eyes // live render</div>
           <div className="absolute right-2 top-1.5 z-10 label hidden sm:block">move cursor ↯ particles</div>
-          <AsciiCanvas build={buildRadar} label="Rotating ASCII radar sphere detecting usernames" fallback={FALLBACK} className="absolute inset-0" />
+          <AsciiCanvas build={buildEyes} label="Three animated ASCII eyes that follow the cursor and spot usernames" fallback={FALLBACK} className="absolute inset-0" />
           <div className="absolute bottom-1.5 left-2 z-10 label">usernames shown are demo samples</div>
         </div>
       </section>
@@ -121,7 +121,7 @@ export default function Landing() {
               <thead><tr><th>Username</th><th>Category</th><th className="text-right">Rarity</th><th className="hidden sm:table-cell">Status</th></tr></thead>
               <tbody>
                 {feed.map((r, i) => (
-                  <motion.tr key={r.id} initial={reduce ? false : { opacity: 0, backgroundColor: "rgba(61,255,143,.12)" }} animate={{ opacity: 1 - i * 0.07, backgroundColor: "rgba(0,0,0,0)" }} transition={{ duration: 0.9 }}>
+                  <motion.tr key={r.id} initial={reduce ? false : { opacity: 0, backgroundColor: "rgba(255,51,68,.14)" }} animate={{ opacity: 1 - i * 0.07, backgroundColor: "rgba(0,0,0,0)" }} transition={{ duration: 0.9 }}>
                     <td className="text-fg">{i === 0 && <span className="text-accent mr-1">›</span>}{r.name}</td>
                     <td className="text-dim">{r.cat}</td>
                     <td className="text-right tabular-nums"><span className="text-accent">{r.score}</span><span className="text-faint"> /100 · {rarityTier(r.score)}</span></td>
@@ -211,6 +211,7 @@ search interest ████░░░░░░░░░  up to 10*`}</pre>
           <span className="ml-auto">Not affiliated with Mojang, Microsoft or NameMC. <a className="hover:text-fg" href="https://sogz.cc/">sogz.cc</a></span>
         </div>
       </footer>
+      </div>
     </div>
   );
 }

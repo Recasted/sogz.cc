@@ -10,16 +10,17 @@
   --fg: #e7e5df;
   --fg-dim: #8a8f96;
   --fg-faint: #4d535b;
-  --accent: #3dff8f;
-  --accent-rgb: 61, 255, 143;
-  --accent-dim: #1f8f50;
+  --accent: #ff3b24;
+  --accent-rgb: 255, 59, 36;
+  --accent-dim: #8a2216;
   --warn: #ffc857;
-  --danger: #ff5f56;
+  --danger: #b48cff; /* violet, so errors don't read as the red accent */
   color-scheme: dark;
 }
-html[data-theme="amber"] { --accent: #ffb547; --accent-rgb: 255, 181, 71; --accent-dim: #8f6220; }
-html[data-theme="ice"] { --accent: #7ee8ff; --accent-rgb: 126, 232, 255; --accent-dim: #2f7f91; }
-html[data-theme="mono"] { --accent: #e7e5df; --accent-rgb: 231, 229, 223; --accent-dim: #6d6b66; }
+html[data-theme="phosphor"] { --accent: #3dff8f; --accent-rgb: 61, 255, 143; --accent-dim: #1f8f50; --danger: #ff5f56; }
+html[data-theme="amber"] { --accent: #ffb547; --accent-rgb: 255, 181, 71; --accent-dim: #8f6220; --danger: #ff5f56; }
+html[data-theme="ice"] { --accent: #7ee8ff; --accent-rgb: 126, 232, 255; --accent-dim: #2f7f91; --danger: #ff5f56; }
+html[data-theme="mono"] { --accent: #e7e5df; --accent-rgb: 231, 229, 223; --accent-dim: #6d6b66; --danger: #ff5f56; }
 
 @theme inline {
   --color-ink: var(--ink);
@@ -123,7 +124,7 @@ select.input { padding-right: 24px; }
 .tag { display: inline-flex; align-items: center; gap: 5px; height: 18px; padding: 0 6px; border: 1px solid var(--line-2); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-dim); }
 .tag.ok { border-color: var(--accent-dim); color: var(--accent); }
 .tag.warn { border-color: #6b5420; color: var(--warn); }
-.tag.err { border-color: #6b2622; color: var(--danger); }
+.tag.err { border-color: color-mix(in srgb, var(--danger) 40%, transparent); color: var(--danger); }
 .tag.demo { border-color: #6b5420; color: var(--warn); background: rgba(255,200,87,.06); }
 
 .ascii-canvas { display: block; width: 100%; height: 100%; }
