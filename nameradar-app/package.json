@@ -1,0 +1,31 @@
+{
+  "name": "nameradar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NameRadar by Sogz: Minecraft username discovery, monitoring and claiming.",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "export:static": "node scripts/export-static.mjs",
+    "server:dev": "npm --prefix server run dev",
+    "server:start": "npm --prefix server run start",
+    "typecheck": "tsc --noEmit && npm --prefix server run typecheck"
+  },
+  "dependencies": {
+    "framer-motion": "15.0.1",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.181.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.17",
+    "@types/node": "22.19.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.181.0",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3"
+  }
+}
