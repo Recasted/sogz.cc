@@ -1,0 +1,5 @@
+{
+  "type": "module",
+  "private": true,
+  "description": "Code shared by the Next.js frontend and the server (ESM)."
+}

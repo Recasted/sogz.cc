@@ -47,7 +47,7 @@ window.ARCHIVE_CONFIG = {
         { label: "sogz editor", url: "sogzeditor/" },
         { label: "Sog95", url: "sog95/" },
         { label: "Sogcii", url: "sogcii/" },
-        { label: "SogText", url: "sogtext/" }, { label: "SogSeek", url: "sogseek/" },
+        { label: "SogText", url: "sogtext/" }, { label: "SogSeek", url: "sogseek/" }, { label: "NameRadar", url: "nameradar/" },
         { label: "osint", url: "https://osintforge.dev" }
       ]
     },
